@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; color: var(--ink); font: 400 1rem/1.5 Newsreader, Georgia, serif; }
+body { margin: 0; color: var(--ink); font: 500 1.1rem/1.5 "Roboto Condensed", "Arial Narrow", Arial, sans-serif; }
 
 a { color: inherit; text-decoration-color: var(--quiet); text-underline-offset: 0.25em; }
 a:hover { text-decoration-color: var(--ink); }
@@ -27,15 +27,16 @@ header {
   min-height: var(--bar); padding: 0.5rem var(--edge);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 2rem;
 }
-h1 { margin: 0; font-size: 1.375rem; font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+h1, h2 { font-family: Oswald, "Arial Narrow", Arial, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; }
+h1 { margin: 0; font-size: 1.7rem; }
 h1 a { text-decoration: none; }
 nav { display: flex; align-items: center; gap: 1.25rem; }
 nav [aria-current] { text-decoration: none; color: var(--quiet); }
 
 main { padding: 0 var(--edge) 6rem; }
 section { scroll-margin-top: var(--bar); padding-top: 3rem; }
-h2 { margin: 0; font-size: 2.25rem; line-height: 1.1; font-weight: 400; font-style: italic; letter-spacing: -0.02em; }
-h3 { margin: 2.5rem 0 0.75rem; font-size: 1.25rem; font-weight: 400; font-style: italic; color: var(--quiet); }
+h2 { margin: 0; font-size: 2rem; line-height: 1.2; }
+h3 { margin: 2.5rem 0 0.75rem; font-size: 1.1rem; font-weight: 500; color: var(--quiet); }
 h2 + h3 { margin-top: 1.25rem; }
 
 /* A container isolates CSS counters, so the container and the frame counter are on different elements. */
@@ -47,7 +48,7 @@ main { container-type: inline-size; }
 /* The frame number under each photograph, as on the edge of a negative strip. */
 .wall a::after {
   content: counter(frame, decimal-leading-zero); display: block; height: var(--num);
-  font: 0.75rem/var(--num) "DM Mono", ui-monospace, monospace; color: var(--rebate);
+  font-size: 0.8125rem; line-height: var(--num); color: var(--rebate);
 }
 
 /* A mosaic of three columns. Each row has the height of one 3:2 photograph plus its frame number,
@@ -77,8 +78,8 @@ dialog form { position: absolute; top: 0; right: var(--edge); height: var(--bar)
   position: absolute; left: var(--edge); right: var(--edge); bottom: 0; height: var(--bar);
   display: flex; align-items: center; gap: 1.25rem;
 }
-#count { font: 0.8125rem "DM Mono", ui-monospace, monospace; color: var(--rebate); }
-#caption { margin-left: auto; font-size: 0.9375rem; font-style: italic; color: var(--quiet); }
+#count { color: var(--rebate); }
+#caption { margin-left: auto; color: var(--quiet); }
 
 .about { max-width: 34rem; font-size: 1.25rem; line-height: 1.55; }
 .about h2 { margin-bottom: 1.25rem; }
