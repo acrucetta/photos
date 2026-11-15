@@ -1,0 +1,84 @@
+:root {
+  --paper: #fbfbf9;
+  --ink: #171614;
+  --quiet: #6f6b64;
+  --rebate: #a85f00; /* the amber of edge numbers on a negative strip, darkened to read on white */
+  --edge: clamp(1rem, 3vw, 2rem);
+  --gap: clamp(0.5rem, 1.2vw, 1rem);
+  --bar: 4rem;
+  --num: 1.5rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--paper); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; color: var(--ink); font: 400 1rem/1.5 Newsreader, Georgia, serif; }
+
+a { color: inherit; text-decoration-color: var(--quiet); text-underline-offset: 0.25em; }
+a:hover { text-decoration-color: var(--ink); }
+button {
+  font: inherit; color: var(--ink); background: none; border: 0; padding: 0.5rem 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--quiet); text-underline-offset: 0.25em;
+}
+button:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 1px solid var(--rebate); outline-offset: 4px; }
+
+header {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  min-height: var(--bar); padding: 0.5rem var(--edge);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 2rem;
+}
+h1 { margin: 0; font-size: 1.375rem; font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+h1 a { text-decoration: none; }
+nav { display: flex; align-items: center; gap: 1.25rem; }
+nav [aria-current] { text-decoration: none; color: var(--quiet); }
+
+main { padding: 0 var(--edge) 6rem; }
+section { scroll-margin-top: var(--bar); padding-top: 3rem; }
+h2 { margin: 0; font-size: 2.25rem; line-height: 1.1; font-weight: 400; font-style: italic; letter-spacing: -0.02em; }
+h3 { margin: 2.5rem 0 0.75rem; font-size: 1.25rem; font-weight: 400; font-style: italic; color: var(--quiet); }
+h2 + h3 { margin-top: 1.25rem; }
+
+/* A container isolates CSS counters, so the container and the frame counter are on different elements. */
+main { container-type: inline-size; }
+#photos { counter-reset: frame; }
+.wall { display: grid; gap: var(--gap); }
+.wall a { display: block; cursor: zoom-in; text-decoration: none; counter-increment: frame; }
+.wall img { display: block; width: 100%; height: auto; object-fit: cover; background: #e8e7e3; }
+/* The frame number under each photograph, as on the edge of a negative strip. */
+.wall a::after {
+  content: counter(frame, decimal-leading-zero); display: block; height: var(--num);
+  font: 0.75rem/var(--num) "DM Mono", ui-monospace, monospace; color: var(--rebate);
+}
+
+/* A mosaic of three columns. Each row has the height of one 3:2 photograph plus its frame number,
+   so a lead (two columns, two rows) and a tall photograph (two rows) align with their neighbours. */
+@media (min-width: 40rem) {
+  .wall {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: dense;
+    grid-auto-rows: calc((100cqw - 2 * var(--gap)) / 3 * 2 / 3 + var(--num));
+  }
+  .wall img { height: calc(100% - var(--num)); }
+  .wall .lead { grid-column: span 2; grid-row: span 2; }
+  .wall .lead.right { grid-column: 2 / span 2; }
+  .wall .tall { grid-row: span 2; }
+}
+
+dialog {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; border: 0; padding: var(--bar) var(--edge);
+  background: var(--paper); color: var(--ink);
+}
+dialog form { position: absolute; top: 0; right: var(--edge); height: var(--bar); display: flex; align-items: center; }
+
+#viewer[open] { display: grid; place-items: center; }
+#viewer img { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; cursor: pointer; }
+#viewer footer {
+  position: absolute; left: var(--edge); right: var(--edge); bottom: 0; height: var(--bar);
+  display: flex; align-items: center; gap: 1.25rem;
+}
+#count { font: 0.8125rem "DM Mono", ui-monospace, monospace; color: var(--rebate); }
+#caption { margin-left: auto; font-size: 0.9375rem; font-style: italic; color: var(--quiet); }
+
+.about { max-width: 34rem; font-size: 1.25rem; line-height: 1.55; }
+.about h2 { margin-bottom: 1.25rem; }

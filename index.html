@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andres Crucetta — photographs</title>
+<meta name="description" content="Street photographs by Andres Crucetta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1><a href="./">andrescrucetta</a></h1>
+  <nav>
+    <a href="./" aria-current="page">Photos</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<!--
+  One line for each photograph. A category is an h3 heading and a wall of photographs.
+  href is the large file, src is the 1200 px copy in photos/small/, and data-caption shows in the viewer.
+  Set width and height to the size of the src file so that the page does not jump while it loads.
+  class="lead" makes a photograph two columns wide and two rows high (add "right" to put it on the right).
+  A lead uses the large file as src. class="tall" gives a portrait photograph two rows.
+-->
+<main id="top">
+  <section id="photos">
+    <h2>Photos</h2>
+
+    <h3>People</h3>
+    <div class="wall">
+      <a href="photos/workers.jpg" class="lead" data-caption="October 2026"><img src="photos/workers.jpg" width="2400" height="1600" alt="Road workers sweep a wet street in blue dusk light in front of a lit shop window"></a>
+      <a href="photos/black-coat.jpg" data-caption="October 2026"><img src="photos/small/black-coat.jpg" width="1200" height="800" alt="A woman in a long black coat walks toward the camera on a busy sidewalk under autumn trees"></a>
+      <a href="photos/patio.jpg" data-caption="October 2026"><img src="photos/small/patio.jpg" width="1200" height="800" alt="People smoke and talk on a cafe patio behind an iron railing"></a>
+    </div>
+
+    <h3>Streets</h3>
+    <div class="wall">
+      <a href="photos/open-sign.jpg" class="lead right" data-caption="October 2026"><img src="photos/open-sign.jpg" width="2400" height="1600" loading="lazy" alt="A street corner seen from inside a shop, with a reversed neon open sign in the window"></a>
+      <a href="photos/leaves.jpg" data-caption="October 2026"><img src="photos/small/leaves.jpg" width="1200" height="800" loading="lazy" alt="A sidewalk covered in orange leaves beside a white iron fence"></a>
+      <a href="photos/tree-tunnel.jpg" data-caption="October 2026"><img src="photos/small/tree-tunnel.jpg" width="1200" height="800" loading="lazy" alt="A narrow street lined with parked cars under a tunnel of autumn trees"></a>
+    </div>
+
+    <h3>Away</h3>
+    <div class="wall">
+      <a href="photos/window-seat.jpg" class="tall" data-caption="November 2026"><img src="photos/small/window-seat.jpg" width="800" height="1200" loading="lazy" alt="A single airplane window glows blue in a black cabin"></a>
+      <a href="photos/ship.jpg" class="lead" data-caption="October 2026"><img src="photos/ship.jpg" width="2400" height="1600" loading="lazy" alt="The carved copper stern of a sailing ship above bright water"></a>
+      <a href="photos/silver.jpg" data-caption="October 2026"><img src="photos/small/silver.jpg" width="1200" height="800" loading="lazy" alt="A large silver curved shape fills the frame against a white sky"></a>
+      <a href="photos/facade.jpg" data-caption="October 2026"><img src="photos/small/facade.jpg" width="1200" height="800" loading="lazy" alt="A row of red and white arched facades under an evening sky"></a>
+    </div>
+  </section>
+</main>
+
+<dialog id="viewer" aria-label="Photograph">
+  <form method="dialog"><button>Close</button></form>
+  <img id="large" alt="">
+  <footer>
+    <button type="button" id="prev">Previous</button>
+    <span id="count" aria-live="polite"></span>
+    <button type="button" id="next">Next</button>
+    <span id="caption"></span>
+  </footer>
+</dialog>
+
+<script>
+  const links = [...document.querySelectorAll('.wall a')];
+  const viewer = document.getElementById('viewer');
+  const large = document.getElementById('large');
+  const pad = n => String(n).padStart(2, '0');
+  let current = 0;
+
+  const show = i => {
+    current = (i + links.length) % links.length;
+    const link = links[current];
+    large.src = link.href;
+    large.alt = link.firstElementChild.alt;
+    document.getElementById('count').textContent = `${pad(current + 1)} / ${pad(links.length)}`;
+    document.getElementById('caption').textContent = link.dataset.caption ?? '';
+    if (!viewer.open) viewer.showModal();
+  };
+
+  links.forEach((link, i) => link.onclick = e => { e.preventDefault(); show(i); });
+  document.getElementById('prev').onclick = () => show(current - 1);
+  document.getElementById('next').onclick = large.onclick = () => show(current + 1);
+  viewer.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) show(current + step);
+  };
+</script>
+</body>
+</html>
