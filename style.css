@@ -37,7 +37,7 @@ main { padding: 0 var(--edge) 6rem; }
 section { scroll-margin-top: var(--bar); padding-top: 3rem; }
 h2 { margin: 0; font-size: 2rem; line-height: 1.2; }
 h3 { margin: 2.5rem 0 0.75rem; font-size: 1.1rem; font-weight: 500; color: var(--quiet); }
-h2 + h3 { margin-top: 1.25rem; }
+h3:first-child { margin-top: 0; }
 
 /* A container isolates CSS counters, so the container and the frame counter are on different elements. */
 main { container-type: inline-size; }
@@ -83,3 +83,13 @@ dialog form { position: absolute; top: 0; right: var(--edge); height: var(--bar)
 
 .about { max-width: 34rem; font-size: 1.25rem; line-height: 1.55; }
 .about h2 { margin-bottom: 1.25rem; }
+
+/* Wide screens: the name and the menu stay in a column on the left. */
+@media (min-width: 60rem) {
+  body { display: grid; grid-template-columns: 15rem 1fr; }
+  main { min-width: 0; }
+  header { height: 100vh; align-self: start; flex-flow: column nowrap; align-items: flex-start; justify-content: flex-start; padding: 2.5rem var(--edge); row-gap: 2rem; }
+  nav { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  h1 { font-size: 1.6rem; line-height: 1.15; }
+  section { padding-top: 2.5rem; }
+}
